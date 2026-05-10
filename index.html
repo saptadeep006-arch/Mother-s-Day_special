@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>MAA Song Lyrics</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    overflow:hidden;
+    font-family:Arial,sans-serif;
+
+    background:linear-gradient(-45deg,#ff758c,#ff7eb3,#ffb199,#ff0844);
+    background-size:400% 400%;
+    animation:bgMove 10s ease infinite;
+}
+
+/* Background Animation */
+
+@keyframes bgMove{
+
+    0%{
+        background-position:0% 50%;
+    }
+
+    50%{
+        background-position:100% 50%;
+    }
+
+    100%{
+        background-position:0% 50%;
+    }
+
+}
+
+/* Start Screen */
+
+#startScreen{
+
+    position:absolute;
+    width:100%;
+    height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+
+    background:rgba(0,0,0,0.85);
+
+    color:white;
+    z-index:999;
+}
+
+#startScreen h1{
+
+    font-size:50px;
+    margin-bottom:20px;
+
+    text-shadow:0 0 15px rgba(255,255,255,0.5);
+}
+
+#startScreen button{
+
+    padding:15px 35px;
+
+    border:none;
+    border-radius:50px;
+
+    font-size:20px;
+
+    background:white;
+    color:#ff0844;
+
+    cursor:pointer;
+
+    transition:0.3s;
+}
+
+#startScreen button:hover{
+    transform:scale(1.1);
+}
+
+/* Lyrics */
+
+.lyrics{
+
+    color:white;
+
+    font-size:34px;
+
+    text-align:center;
+
+    width:90%;
+    max-width:900px;
+
+    padding:20px;
+
+    text-shadow:0 0 15px rgba(0,0,0,0.5);
+
+    display:none;
+}
+
+/* Footer */
+
+footer{
+
+    position:absolute;
+
+    bottom:20px;
+
+    color:white;
+
+    font-size:16px;
+
+    letter-spacing:1px;
+}
+
+/* Fade Animation */
+
+.fadeIn{
+    animation:fadeIn 1s ease;
+}
+
+.fadeOut{
+    animation:fadeOut 0.5s ease;
+}
+
+@keyframes fadeIn{
+
+    from{
+        opacity:0;
+        transform:translateY(50px) scale(0.8);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0px) scale(1);
+    }
+
+}
+
+@keyframes fadeOut{
+
+    from{
+        opacity:1;
+        transform:translateY(0px);
+    }
+
+    to{
+        opacity:0;
+        transform:translateY(-50px);
+    }
+
+}
+
+/* Hide Audio */
+
+audio{
+    display:none;
+}
+
+/* Mobile Responsive */
+
+@media(max-width:768px){
+
+    .lyrics{
+        font-size:24px;
+    }
+
+    #startScreen h1{
+        font-size:40px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- START SCREEN -->
+
+<div id="startScreen">
+
+    <h1>🎵 MAA</h1>
+
+    <button onclick="startExperience()">
+        Tap To Start
+    </button>
+
+</div>
+
+<!-- LYRICS -->
+
+<div class="lyrics" id="lyrics">
+লোড হচ্ছে...
+</div>
+
+<!-- FOOTER -->
+
+<footer>
+🎧 MAA | Arijit Singh
+</footer>
+
+<!-- AUDIO -->
+
+<audio id="song" loop>
+    <source src="Maa.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+/* AUDIO */
+
+const audio = document.getElementById("song");
+
+/* ELEMENTS */
+
+const lyrics = document.getElementById("lyrics");
+
+const startScreen = document.getElementById("startScreen");
+
+/* LYRICS ARRAY */
+
+const songs = [
+
+"তুমি নরম ফুলের গান",
+
+"তুমি গরম ভাতের ভাপ",
+
+"তুমি অভিমানের চুপ",
+
+"তুমি কান্না জমা মুখ",
+
+"🎶",
+
+"আমি তোমার ছায়ায় ছায়ায় থাকি, মা",
+
+"🎶",
+
+"আমি তোমার চোখের তারায় বাঁচি, মা",
+
+"🎶",
+
+"আমি তোমার মায়ায় মায়ায় থাকি, মা"
+
+];
+
+let index = 0;
+
+let lyricInterval;
+
+/* SHOW LYRICS */
+
+function showLyrics(){
+
+    lyrics.classList.remove("fadeIn");
+
+    lyrics.classList.add("fadeOut");
+
+    setTimeout(()=>{
+
+        lyrics.innerHTML = songs[index];
+
+        lyrics.classList.remove("fadeOut");
+
+        lyrics.classList.add("fadeIn");
+
+        index++;
+
+        if(index >= songs.length){
+
+            index = 0;
+
+        }
+
+    },500);
+
+}
+
+/* START EXPERIENCE */
+
+function startExperience(){
+
+    audio.play();
+
+    startScreen.style.display = "none";
+
+    lyrics.style.display = "block";
+
+    showLyrics();
+
+    lyricInterval = setInterval(showLyrics,3000);
+
+}
+
+</script>
+
+</body>
+</html>
